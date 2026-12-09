@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <script>(function(){var t=null;try{t=localStorage.getItem('tlc-theme');}catch(e){}if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){
+ var t0=Date.now(),done=false;
+ function hide(){
+  if(done)return;done=true;
+  var el=document.getElementById('pageLoader');if(!el)return;
+  setTimeout(function(){el.classList.add('done');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},400);},Math.max(0,350-(Date.now()-t0)));
+ }
+ window.addEventListener('load',hide);
+ setTimeout(hide,15000);
+ setTimeout(function(){var m=document.getElementById('plMsg');if(m&&!done)m.textContent='Still loading… your connection looks slow. Thanks for waiting.';},6000);
+})();</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b1b34'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%2338bdf8' stroke-width='3' stroke-dasharray='6 4'/%3E%3Crect x='13' y='22' width='24' height='17' fill='%2338bdf8'/%3E%3Cpath d='M39 27h8l6 7v5H39z' fill='%2338bdf8'/%3E%3Ccircle cx='22' cy='43' r='4.5' fill='%230b1b34' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='45' cy='43' r='4.5' fill='%230b1b34' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#f5f6f8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -71,10 +82,24 @@ html[data-theme="dark"] input,html[data-theme="dark"] select{border-radius:6px}
 html[data-theme="dark"] button{border-radius:999px}
 html[data-theme="dark"] th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
 html[data-theme="dark"] .v3{background:radial-gradient(circle at 50% 25%,#1d4e89,#0b1b34)}
+#pageLoader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);color:var(--fg);text-align:center;padding:20px;transition:opacity .35s ease,visibility .35s ease}
+#pageLoader.done{opacity:0;visibility:hidden}
+#pageLoader .plogo{width:58px;height:58px;border-radius:14px;background:var(--soft);color:var(--acc);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;animation:plpulse 1.6s ease-in-out infinite}
+#pageLoader .dots{display:flex;gap:7px}
+#pageLoader .dots i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:plbounce 1.2s infinite}
+#pageLoader .dots i:nth-child(2){animation-delay:.15s}
+#pageLoader .dots i:nth-child(3){animation-delay:.3s}
+@keyframes plpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes plbounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-7px);opacity:1}}
+@media(prefers-reduced-motion:reduce){#pageLoader .plogo,#pageLoader .dots i{animation:none}}
+#pageLoader .plt{font-weight:700;font-size:18px}
+#pageLoader .plm{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.5s}}
 @media(max-width:950px){.grid,.results{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+<div id="pageLoader" role="status" aria-live="polite"><div class="plogo"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect x="6" y="20" width="32" height="22" rx="2" fill="currentColor"/><path d="M41 26h9l8 9v7H41z" fill="currentColor"/><circle cx="20" cy="46" r="5.5" style="fill:var(--soft);stroke:currentColor;stroke-width:3"/><circle cx="48" cy="46" r="5.5" style="fill:var(--soft);stroke:currentColor;stroke-width:3"/></svg></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="plt">Trailer Loading Calculator</div><div class="plm" id="plMsg">Loading… please wait</div></div>
 <div class="container">
 <div class="topbar">
 <div><h1>Trailer Loading Calculator</h1>
